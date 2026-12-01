@@ -50,6 +50,7 @@ KEY_NAME_MAP: dict[str, str] = {
     "apostrophe":   "'",
     "grave":        "`",
     "space":        "Space",
+    "num_lock":     "NumLock",
     "return":       "Enter",
     "escape":       "Esc",
     "backspace":    "Backspace",
@@ -68,6 +69,9 @@ def normalize_key(raw: str) -> str:
     'ALT + <i>'          →  'Alt + <i>'
     """
     parts = [p.strip() for p in raw.split("+") if p.strip()]
+    # NumLock's own modifier is required by Hyprland, not an extra physical key.
+    if any(part.lower() == "num_lock" for part in parts):
+        parts = [part for part in parts if part.upper() != "MOD2"]
     result = []
     for part in parts:
         if part.startswith("<") and part.endswith(">"):

@@ -49,7 +49,8 @@ hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" })) -- Toggle
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())                     -- Toggle pseudo-tile
 hl.bind(mainMod .. " + N", hl.dsp.window.pin())                      -- Toggle window pin (all workspaces)
 hl.bind(mainMod .. " + D", hl.dsp.workspace.toggle_special("desktop")) -- Show/hide desktop
-hl.bind(mainMod .. " + Num_Lock", hl.dsp.exec_cmd("lock-screen"))      -- Lock screen
+-- NumLock (MOD2) is part of its own trigger mask in Hyprland 0.57.
+hl.bind(mainMod .. " + MOD2 + Num_Lock", hl.dsp.exec_cmd("lock-screen")) -- Lock screen
 hl.bind(mainMod .. " + M", hl.dsp.exit())                              -- Exit Hyprland
 
 -- Scratchpad

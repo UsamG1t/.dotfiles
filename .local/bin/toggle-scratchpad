@@ -8,7 +8,7 @@ local window = hl.get_active_window()
 local workspace = hl.get_active_workspace()
 if not window or not workspace then return end
 
-if window.workspace and window.workspace.config_name == "special:magic" then
+if window.workspace and window.workspace.addressable_name == "special:magic" then
     hl.dispatch(hl.dsp.window.move({ window = window, workspace = workspace, follow = true }))
 else
     hl.dispatch(hl.dsp.window.move({ window = window, workspace = "special:magic", follow = false }))

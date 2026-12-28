@@ -5,7 +5,7 @@
 #   cp show-hints ~/.local/bin/show-hints
 #   chmod +x ~/.local/bin/show-hints
 #
-# Called by Hyprland bind: Super+?
+# Called by Hyprland bind: Super+Ctrl+/
 # NeoVim config expected at: ~/.config/nvim-hint/init.lua
 
 MODULES="$HOME/.config/hypr/modules"

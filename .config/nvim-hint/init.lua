@@ -8,7 +8,7 @@
 --   /               search forward  (n / N for next / previous match)
 --   Esc             clear search highlight
 --   q               close window
---   Super+Shift+/   close window (from Hyprland, works regardless of focus)
+--   Super+Ctrl+/    close window (from Hyprland, works regardless of focus)
 
 -- ── Disable built-in file browser and other heavy plugins ─────────────────────
 vim.g.loaded_netrw            = 1

@@ -127,7 +127,7 @@ hl.window_rule({
     move = "monitor_w-window_w-12 40",
 })
 
--- Всплывающая подсказка по кейбиндам (Super+Shift+/)
+-- Всплывающая подсказка по кейбиндам (Super+Ctrl+/)
 
 hl.window_rule({
 name    = "keyhint-popup",

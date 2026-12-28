@@ -36,7 +36,7 @@ hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" })) 
 -- Window resize
 hl.bind(mainMod .. " + SHIFT + U", hl.dsp.exec_cmd("window-double"))                 -- Double window size
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd("window-half"))                   -- Halve window size
-hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = 1 })) 	     -- Toggle maximize
+hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized" })) -- Toggle maximize
 -- Workspaces: Alt+1..9
 for i = 1, 9 do
     hl.bind("ALT + " .. i,         hl.dsp.focus({ workspace = i }))          -- Focus workspace #i

@@ -65,7 +65,8 @@ window#waybar {
 
 /* Выключено — приглушённый */
 #bluetooth.off,
-#bluetooth.disabled {
+#bluetooth.disabled,
+#bluetooth.no-controller {
     color: #666666;
 }
 

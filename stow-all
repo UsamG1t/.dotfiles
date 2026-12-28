@@ -100,6 +100,9 @@ def main():
     subprocess.run([sys.executable, str(PYTHON_SETUP)], check=True)
     for source, target, package, use_sudo in targets:
         stow_dir(source, target, package, use_sudo=use_sudo, ignore=ignore)
+    # Наблюдатель не мешает сну, пока нет активных локальных задач Codex.
+    subprocess.run(['systemctl', '--user', 'daemon-reload'], check=True)
+    subprocess.run(['systemctl', '--user', 'enable', '--now', 'keep-awake-codex.service'], check=True)
 
 
 if __name__ == "__main__":

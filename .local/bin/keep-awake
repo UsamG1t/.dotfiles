@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Автоматический и ручной запрет сна; экран и автоблокировка работают как обычно."""
+import argparse
+import os
+from pathlib import Path
+import sqlite3
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'lib'))
+import keep_awake
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, epilog='on — ручной режим; auto — только на время работы Codex; off — остановить оба режима до следующего запуска служб/перезагрузки.')
+    parser.add_argument('command', nargs='?', choices=('on', 'off', 'auto', 'status'), default='status')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--watch-codex', action='store_true', help=argparse.SUPPRESS)
+    mode.add_argument('--idle-suspend', action='store_true', help=argparse.SUPPRESS)
+    mode.add_argument('--probe', action='store_true', help='Проверить число активных локальных задач без запрета сна')
+    parser.add_argument('--interval', type=float, default=2, help=argparse.SUPPRESS)
+    parser.add_argument('--grace', type=float, default=15, help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if not 0.1 <= args.interval <= 60 or not 0 <= args.grace <= 300:
+        parser.error('Некорректные интервалы наблюдения')
+    if os.geteuid() == 0:
+        parser.error('Запускайте от своего пользователя, без sudo')
+    if args.probe:
+        print('Активных локальных задач Codex:', len(keep_awake.CodexActivity().active_threads()))
+    elif args.watch_codex:
+        keep_awake.watch(args.interval, args.grace)
+    elif args.idle_suspend:
+        keep_awake.idle_suspend(args.interval)
+    elif args.command == 'status':
+        keep_awake.status()
+    else:
+        def control(*options):
+            subprocess.run(['/usr/bin/systemctl', '--user', *options], check=True)
+        if args.command == 'on':
+            control('start', keep_awake.MANUAL_UNIT)
+        elif args.command == 'off':
+            control('stop', keep_awake.MANUAL_UNIT, keep_awake.AUTO_UNIT)
+        else:
+            since = time.time()
+            control('start', keep_awake.AUTO_UNIT)
+            keep_awake.wait_for_automatic(since)
+            control('stop', keep_awake.MANUAL_UNIT)
+        keep_awake.status()
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, RuntimeError, sqlite3.Error, subprocess.SubprocessError) as error:
+        print('keep-awake: ' + str(error), file=sys.stderr)
+        sys.exit(1)

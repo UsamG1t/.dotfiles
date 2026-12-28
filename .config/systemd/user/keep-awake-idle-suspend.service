@@ -1,0 +1,9 @@
+[Unit]
+Description=Suspend after Hypridle timeout when sleep is no longer inhibited
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/keep-awake --idle-suspend
+TimeoutStartSec=infinity
+TimeoutStopSec=5
+KillMode=control-group

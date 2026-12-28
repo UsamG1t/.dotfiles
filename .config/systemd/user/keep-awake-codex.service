@@ -1,0 +1,14 @@
+[Unit]
+Description=Keep laptop awake while local Codex agents work
+
+[Service]
+Type=exec
+ExecStart=%h/.local/bin/keep-awake --watch-codex
+Restart=on-failure
+RestartSec=5
+KillMode=control-group
+TimeoutStopSec=5
+Nice=10
+
+[Install]
+WantedBy=default.target

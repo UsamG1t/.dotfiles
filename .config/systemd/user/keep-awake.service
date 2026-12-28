@@ -1,0 +1,11 @@
+[Unit]
+Description=Keep laptop awake until stopped manually
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/systemd-inhibit --no-ask-password --what=sleep:handle-lid-switch --who="Keep Awake (manual)" --why="Ручной режим keep-awake" --mode=block /usr/bin/sleep infinity
+KillMode=control-group
+TimeoutStopSec=5
+
+[Install]
+WantedBy=default.target

@@ -22,8 +22,12 @@ fi
 
 alias vim='nvim'
 alias usamg1t-run='source "$HOME/.usamg1t/bin/activate"'
+alias UsamCodex="codex --sandbox workspace-write --ask-for-approval on-request -c 'approvals_reviewer="auto_review"'"
 
 # Machine-specific settings stay outside the repository.
 if [[ -r "$HOME/.zshrc.local" ]]; then
   source "$HOME/.zshrc.local"
 fi
+
+# Composio CLI
+export PATH="$HOME/.local/bin:$PATH"
